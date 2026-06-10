@@ -1,0 +1,121 @@
+# Task Board
+
+## Active
+
+### SETUP-001: Install skill package into repo
+
+Owner: Project Lead Agent  
+Status: Not started  
+Definition of done:
+- `SKILL.md` present at repo root or AI rules folder.
+- `.ai/memory/`, `.ai/agents/`, `.ai/tools/`, `.ai/templates/` created.
+- Project state initialized.
+- User confirms target repo/tool environment.
+
+## Backlog
+
+### EVID-001: Build public research index
+
+Owner: Research Agent  
+Definition of done:
+- public docs/tools/repos listed;
+- each source classified;
+- license/status noted;
+- unverified claims separated.
+
+### TOOL-001: Evaluate Ghidra MCP
+
+Owner: Tool Automation / MCP Integration Agent  
+Definition of done:
+- install requirements documented;
+- MCP config example created;
+- smoke test plan written;
+- adoption level assigned.
+
+### TOOL-002: Evaluate pcrecomp applicability
+
+Owner: Tool Automation / MCP Integration Agent + Research Agent  
+Definition of done:
+- confirmed whether pcrecomp helps BF Vietnam;
+- role classified as dependency/reference/candidate/ignore;
+- no adoption without evidence.
+
+### RFA-001: Implement RFA archive listing
+
+Owner: RFA/VFS Agent  
+Definition of done:
+- can open user-provided archive locally;
+- list paths/sizes;
+- report unknown fields;
+- tests/fixture strategy documented.
+
+### CON-001: Build CON lexer/parser first pass
+
+Owner: CON/INC/TWEAK Agent  
+Definition of done:
+- parse comments/commands/args/source locations;
+- preserve unknown commands;
+- permissive and strict mode plan;
+- tests.
+
+### ASSET-001: Asset extension inventory
+
+Owner: Asset Format Agent  
+Definition of done:
+- inventory file extensions from mounted archives;
+- classify known/unknown;
+- prioritize texture/mesh/terrain.
+
+### RENDER-001: Empty renderer/window proof
+
+Owner: Renderer Agent  
+Definition of done:
+- opens window;
+- free camera scaffold;
+- no direct BF parser dependency.
+
+## Blocked
+
+None.
+
+## v1.1 bootstrap tasks
+
+### DEP-001: Run dependency discovery
+
+Owner: Tool Automation / MCP Integration Agent  
+Status: Not started  
+Definition of done:
+- run safe read-only version/path checks
+- update `.ai/tools/dependency_status.md`
+- list missing tools
+- propose install/build actions requiring approval
+
+### REF-001: Evaluate Repomixr reference workflow
+
+Owner: Research Agent + Tool Automation / MCP Integration Agent  
+Status: Not started  
+Definition of done:
+- identify candidate public repos
+- check Repomixr availability
+- record candidates in `.ai/memory/reference_repos.md`
+- generate no bundles unless approved
+
+### FRONTEND-001: Detect active AI frontend
+
+Owner: Frontend / Workspace Integration Agent  
+Status: Not started  
+Definition of done:
+- inspect repo markers
+- classify detection level
+- update `.ai/memory/frontend_environment.md`
+- if ambiguous, ask user which frontend to configure
+
+### GITLAB-001: Detect repository hosting state
+
+Owner: Repository Hosting / GitLab Agent  
+Status: Not started  
+Definition of done:
+- run safe Git remote checks
+- classify GitHub/GitLab/other/no remote
+- check glab availability only if GitLab is selected
+- update `.ai/memory/git_remote_state.md`

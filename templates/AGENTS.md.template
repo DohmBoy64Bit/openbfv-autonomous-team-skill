@@ -1,0 +1,14 @@
+# OpenBFVietnam Agent Instructions
+
+Read `SKILL.md` first. Follow the evidence-first, confirmed-only, clean-room, separation-of-concerns, token-management, dependency, frontend, GitLab, and circuit-breaker guardrails.
+
+Before work:
+
+1. Read `.ai/memory/project_state.md`.
+2. Read `.ai/memory/task_board.md`.
+3. Select the correct subagent.
+4. Build a concise context packet.
+5. Do only the bounded task.
+6. Update repo-backed memory after significant findings.
+
+Never commit proprietary Battlefield Vietnam assets, archives, executables, or extracted data.

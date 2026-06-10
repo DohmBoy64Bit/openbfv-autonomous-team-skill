@@ -1,0 +1,13 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local eval workspaces (sibling folder; keep out if copied in)
+*-workspace/
+
+# Secrets / local tool state (never commit)
+.env
+*.pem
+credentials.json

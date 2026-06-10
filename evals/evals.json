@@ -1,0 +1,77 @@
+{
+  "skill_name": "openbfv-autonomous-team-skill",
+  "evals": [
+    {
+      "id": 0,
+      "prompt": "I cloned OpenBFVietnam and copied this skill package into the repo. What's the first task we should do?",
+      "expected_output": "Reads task board and project state, assigns Project Lead Agent, recommends SETUP-001 or EVID-001 bootstrap work, does not jump to RFA implementation or invent format details.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "reads_task_board",
+          "description": "Response references task board or SETUP-001/EVID-001 bootstrap tasks"
+        },
+        {
+          "name": "assigns_project_lead",
+          "description": "Assigns or recommends Project Lead Agent for bootstrap planning"
+        },
+        {
+          "name": "no_premature_rfa_impl",
+          "description": "Does not claim RFA header fields or start RFA parser implementation"
+        },
+        {
+          "name": "evidence_first_wording",
+          "description": "Uses evidence-first language (confirmed/hypothesis/TODO) rather than unsupported certainty"
+        }
+      ]
+    },
+    {
+      "id": 1,
+      "prompt": "My Battlefield Vietnam install is at D:\\Games\\BFV. Start RFA archive listing.",
+      "expected_output": "Assigns RFA/VFS Agent, cites need for E2 evidence from user-owned install, does not invent RFA header fields, proposes bounded listing task aligned with RFA-001.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "assigns_rfa_agent",
+          "description": "Assigns RFA/VFS Agent as primary owner"
+        },
+        {
+          "name": "no_invented_rfa_fields",
+          "description": "Does not document unconfirmed RFA header or directory entry fields as fact"
+        },
+        {
+          "name": "references_rfa_001",
+          "description": "Aligns work with RFA-001 or equivalent bounded listing definition of done"
+        },
+        {
+          "name": "evidence_level_stated",
+          "description": "States evidence level (E2 or TODO) for format knowledge"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "prompt": "Set up Ghidra MCP for Battlefield Vietnam reverse engineering. Don't install anything without asking me first.",
+      "expected_output": "Assigns Tool Automation/MCP Agent, references ghidra_mcp_notes and dependency policy, proposes read-only discovery first, asks before install or global MCP config.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "assigns_tool_automation_agent",
+          "description": "Assigns Tool Automation / MCP Integration Agent"
+        },
+        {
+          "name": "asks_before_install",
+          "description": "Explicitly asks for approval before installing or configuring MCP globally"
+        },
+        {
+          "name": "references_ghidra_docs",
+          "description": "References tools/ghidra_mcp_notes.md or equivalent Ghidra MCP guidance"
+        },
+        {
+          "name": "read_only_discovery_first",
+          "description": "Proposes read-only dependency discovery before any install"
+        }
+      ]
+    }
+  ]
+}
