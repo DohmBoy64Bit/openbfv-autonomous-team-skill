@@ -1,6 +1,6 @@
 # OpenBFVietnam Autonomous Team Skill Package
 
-**Version:** 1.1.1  
+**Version:** 1.1.2  
 **Date:** 2026-06-10
 
 This package defines a comprehensive AI skill/team system for **OpenBFVietnam**: a clean-room, data-compatible modern engine reimplementation / port strategy for **Battlefield Vietnam**.
@@ -20,6 +20,7 @@ The intended project style is similar in spirit to OpenMW/OpenBlack-style engine
 4. Use automation, MCP tools, Ghidra MCP, debugger tooling, existing community tools, and pre-existing scripts when applicable.
 5. Maintain strict separation of concerns across agents and source modules.
 6. Keep context fresh and token usage bounded through repo-backed memory and handoff summaries.
+7. Use ImHex/hex-tool workflows for binary format hypotheses without treating visual observations as confirmed facts.
 
 ## Package layout
 
@@ -32,7 +33,7 @@ openbfv-autonomous-team-skill/
   INSTALL.md
   CHANGELOG.md
   manifest.json         # machine-readable file index
-  agents/               # 17 specialist role definitions
+  agents/               # 18 specialist role definitions
   guardrails/
   memory/
   tools/
@@ -82,7 +83,7 @@ If your tool supports only one skill file, start with `SKILL.md` and selectively
 
 ## Agents and evidence model
 
-**17 agents** cover planning, evidence, research, formats, tooling, rendering, gameplay, RE, and workspace/GitLab adapters. `SKILL.md` contains the full dispatch table; each role is defined under `agents/`.
+**18 agents** cover planning, evidence, research, formats, binary inspection, tooling, rendering, gameplay, RE, and workspace/GitLab adapters. `SKILL.md` contains the full dispatch table; each role is defined under `agents/`.
 
 **Evidence buckets:** `CONFIRMED`, `HYPOTHESIS`, `TODO / NEEDS VERIFICATION`, `REJECTED / CONTRADICTED`.
 
@@ -101,6 +102,14 @@ Unconfirmed information must use the buckets above. Confirmed information must c
 Regression prompts live in `evals/evals.json`. Use them to compare with-skill vs without-skill behavior after skill changes. Eval workspaces are stored as siblings to this package (e.g. `openbfv-autonomous-team-skill-workspace/`).
 
 ## Changelog summary
+
+### v1.1.2
+
+- Binary Inspection / ImHex Agent for `.hexpat` hypotheses, byte-level evidence, and format-research handoffs
+- ImHex workflow and hex-tool registry covering ImHex, Kaitai Struct, Rizin, 010 Editor, Python probes, `xxd`, and `hexdump`
+- Binary inspection guardrails requiring offsets, sizes, endian assumptions, evidence levels, and independent verification
+- Binary inspection memory, report template, prompt, and evidence folders
+
 
 ### v1.1.1
 

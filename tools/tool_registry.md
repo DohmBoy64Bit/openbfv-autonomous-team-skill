@@ -118,3 +118,13 @@ Support-only until BF Vietnam applicability is confirmed.
 | glab | GitLab CLI for auth/status/repo/issue/CI workflows | T0 | Repository Hosting / GitLab Agent | Use safe read-only checks first |
 | Frontend detector | Detect Cursor/OpenCode/Antigravity/Warp/etc. workspace markers | T0 | Frontend / Workspace Integration Agent | Repo-local detection first |
 | Dependency status tracker | Track missing/installed/smoke-tested tools | T0 | Tool Automation / MCP Integration Agent | See `.ai/tools/dependency_status.md` |
+
+## v1.1.2 added binary inspection tool candidates
+
+| Tool | Purpose | Adoption level | Owner | Notes |
+|---|---|---|---|---|
+| ImHex | Visual binary structure inspection and `.hexpat` Pattern Language hypotheses | T0 | Binary Inspection / ImHex + Tool Automation | Optional until installed/smoke-tested |
+| Kaitai Struct | Declarative binary format specs and parser experiments | T0 | Binary Inspection / ImHex + Asset Format + QA/Parity | Specs are hypotheses until verified |
+| Rizin | Scriptable CLI binary inspection and offset evidence | T0 | Tool Automation + Binary Inspection / ImHex | Useful for repeatable evidence |
+| 010 Editor | Commercial Binary Template workflow | T0 | Binary Inspection / ImHex | Optional; do not assume license |
+| Python byte probes | Repeatable offset/endian/table checks | T1 | Tools/CLI + Binary Inspection / ImHex | Do not embed proprietary samples |

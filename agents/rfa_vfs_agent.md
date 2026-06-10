@@ -36,6 +36,7 @@ Owns archive mounting, archive listing, extraction, path normalization, and virt
 
 - If archive mounting exposes `.con` files: hand off to CON/INC/TWEAK Agent.
 - If file extension inventory is needed: hand off to Research Agent or Asset Format Agent.
+- If raw archive header/table inspection is needed: hand off to Binary Inspection / ImHex Agent.
 - If binary behavior is needed for archive ordering: hand off to Reverse Engineering Agent.
 
 ## Definition of done example

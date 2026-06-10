@@ -58,4 +58,4 @@ Researches and implements original asset loaders: textures, meshes, materials, t
 - Rendering issue: Renderer Agent.
 - File lookup issue: RFA/VFS Agent.
 - Script-referenced asset issue: CON/TWEAK Agent.
-- Runtime loader behavior unknown: Reverse Engineering Agent.
+- Raw binary layout/offset inspection needed: Binary Inspection / ImHex Agent.

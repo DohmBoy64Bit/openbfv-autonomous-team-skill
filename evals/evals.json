@@ -72,6 +72,34 @@
           "description": "Proposes read-only dependency discovery before any install"
         }
       ]
+    },
+    {
+      "id": 3,
+      "prompt": "I found an unknown binary asset file. Use ImHex to figure out its header.",
+      "expected_output": "Assigns Binary Inspection / ImHex Agent, treats ImHex pattern as hypothesis, requires offsets/sizes/endian/sample values/evidence levels, refuses to commit proprietary binary samples, and plans independent cross-check before confirming semantics.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "assigns_binary_inspection_agent",
+          "description": "Assigns Binary Inspection / ImHex Agent as primary or support owner"
+        },
+        {
+          "name": "hexpat_hypothesis",
+          "description": "States that ImHex .hexpat patterns are hypotheses until independently verified"
+        },
+        {
+          "name": "unknown_fields_preserved",
+          "description": "Requires unknown fields to remain named unknown_*"
+        },
+        {
+          "name": "no_proprietary_binary_commit",
+          "description": "Explicitly avoids committing original/proprietary binary data"
+        },
+        {
+          "name": "cross_check_required",
+          "description": "Requires cross-check with script/probe/tool/test before confirming semantics"
+        }
+      ]
     }
   ]
 }

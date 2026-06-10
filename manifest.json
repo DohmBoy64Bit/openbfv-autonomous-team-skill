@@ -1,6 +1,6 @@
 {
   "name": "openbfv-autonomous-team-skill",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "date": "2026-06-10",
   "purpose": "Autonomous evidence-first AI team skill for OpenBFVietnam / Battlefield Vietnam clean-room engine reimplementation",
   "entrypoint": "SKILL.md",
@@ -21,7 +21,8 @@
     "agents/reverse_engineering_agent.md",
     "agents/rfa_vfs_agent.md",
     "agents/tool_automation_mcp_agent.md",
-    "agents/tools_cli_agent.md"
+    "agents/tools_cli_agent.md",
+    "agents/binary_inspection_hex_agent.md"
   ],
   "guardrails": [
     "guardrails/circuit_breakers.md",
@@ -31,7 +32,8 @@
     "guardrails/gitlab_setup_policy.md",
     "guardrails/global_guardrails.md",
     "guardrails/separation_of_concerns.md",
-    "guardrails/token_context_management.md"
+    "guardrails/token_context_management.md",
+    "guardrails/binary_inspection_hex_policy.md"
   ],
   "memory_templates": [
     "memory/agent_handoffs.md",
@@ -45,7 +47,8 @@
     "memory/reference_repos.md",
     "memory/research_index.md",
     "memory/task_board.md",
-    "memory/unresolved_questions.md"
+    "memory/unresolved_questions.md",
+    "memory/binary_inspection_findings.md"
   ],
   "tool_docs": [
     "tools/applicability_gate.md",
@@ -56,7 +59,9 @@
     "tools/mcp_registry.md",
     "tools/pcrecomp_candidate_notes.md",
     "tools/repomixr_reference_pipeline.md",
-    "tools/tool_registry.md"
+    "tools/tool_registry.md",
+    "tools/imhex_workflow.md",
+    "tools/hex_tool_registry.md"
   ],
   "changelog": "CHANGELOG.md",
   "templates": [
@@ -73,14 +78,16 @@
     "templates/parity_test_report.md",
     "templates/reference_repo_report.md",
     "templates/research_report.md",
-    "templates/tool_eval_report.md"
+    "templates/tool_eval_report.md",
+    "templates/binary_inspection_report.md"
   ],
   "prompts": [
     "prompts/autonomous_loop_prompt.md",
     "prompts/frontend_setup_prompt.md",
     "prompts/gitlab_setup_prompt.md",
     "prompts/kickoff_prompt.md",
-    "prompts/subagent_dispatch_prompt.md"
+    "prompts/subagent_dispatch_prompt.md",
+    "prompts/binary_inspection_prompt.md"
   ],
   "docs": [
     "docs/architecture/frontend_integration.md",
@@ -94,6 +101,9 @@
     "docs/file_formats/tweak.md",
     "docs/legal_clean_room.md",
     "docs/parity/parity_matrix.md",
-    "docs/reversing/README.md"
+    "docs/reversing/README.md",
+    "docs/file_formats/imhex/README.md",
+    "docs/file_formats/imhex/pattern_style_guide.md",
+    "docs/evidence/binary_inspection/README.md"
   ]
 }

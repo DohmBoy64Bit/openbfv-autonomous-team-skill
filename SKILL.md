@@ -5,7 +5,7 @@ description: >-
   Vietnam clean-room engine reimplementation. Use whenever the user works on
   OpenBFVietnam, BF Vietnam, Refractor-era formats, RFA archives, .con/.inc/.tweak
   scripts, object templates, asset loaders, map viewers, parity testing, Ghidra MCP,
-  pcrecomp, Repomixr reference repos, or clean-room reverse engineering — even if
+  pcrecomp, Repomixr reference repos, ImHex/binary inspection workflows, or clean-room reverse engineering — even if
   they do not mention this skill. Enforces E0–E6 evidence levels, agent separation
   of concerns, repo-backed memory, and OpenMW/OpenBlack-style data-compatible ports.
 ---
@@ -60,6 +60,7 @@ Load bundled files on demand — do not read the entire package every task.
 | RFA mount/list/extract | `agents/rfa_vfs_agent.md` |
 | CON/INC/TWEAK parsing | `agents/con_inc_tweak_agent.md` |
 | Textures, meshes, terrain assets | `agents/asset_format_agent.md` |
+| Binary inspection / ImHex patterns | `agents/binary_inspection_hex_agent.md` |
 | bfvtool CLI | `agents/tools_cli_agent.md` |
 | Parity tests | `agents/qa_parity_agent.md` |
 | Docs and ADRs | `agents/documentation_agent.md` |
@@ -423,3 +424,41 @@ Additional specialists:
 17. Repository Hosting / GitLab Agent
 
 These agents are adapters and setup owners only. They do not own engine code, reverse-engineering conclusions, file formats, renderer behavior, or gameplay simulation.
+
+## v1.1.2 Additive binary inspection / ImHex rules
+
+This section adds ImHex and binary-inspection workflows without removing or weakening any existing rule.
+
+### Binary Inspection / ImHex Agent
+
+Additional specialist:
+
+18. Binary Inspection / ImHex Agent
+
+This agent owns `.hexpat` pattern hypotheses, binary inspection reports, hex-tool status tracking, and handoffs from raw-byte observations to the owning implementation agent.
+
+### ImHex and hex-tool workflow
+
+Use ImHex, Kaitai Struct, Rizin, Python byte probes, `xxd`, `hexdump`, and similar tools to produce evidence for unknown binary structures.
+
+Rules:
+
+- ImHex patterns are hypotheses until independently verified.
+- Unknown fields must remain named `unknown_*`.
+- Every field observation must include offset, size, endian assumption, sample value, source, status bucket, evidence level, and confidence.
+- Do not patch original Battlefield Vietnam files.
+- Do not commit proprietary archives, executables, extracted assets, or binary samples.
+- Cross-check visual ImHex observations with repeatable probes or tests before promoting claims to confirmed docs or source comments.
+
+Relevant files:
+
+- `agents/binary_inspection_hex_agent.md`
+- `guardrails/binary_inspection_hex_policy.md`
+- `tools/imhex_workflow.md`
+- `tools/hex_tool_registry.md`
+- `memory/binary_inspection_findings.md`
+- `templates/binary_inspection_report.md`
+- `prompts/binary_inspection_prompt.md`
+- `docs/file_formats/imhex/`
+- `docs/evidence/binary_inspection/`
+

@@ -1,5 +1,58 @@
 # Changelog
 
+## v1.1.2 - Binary inspection and ImHex workflow expansion
+
+This update is strictly additive. No existing agent, guardrail, memory template, tool doc, prompt, or project policy was removed.
+
+### Added agent
+
+- Added `agents/binary_inspection_hex_agent.md` for ImHex/hex-tool binary inspection, `.hexpat` hypotheses, byte-level evidence reports, and handoffs to RFA/VFS or Asset Format owners.
+
+### Added guardrail
+
+- Added `guardrails/binary_inspection_hex_policy.md` covering ImHex, Kaitai Struct, Rizin, Python byte probes, `xxd`, `hexdump`, and similar tools.
+- Added explicit rules forbidding original-file patching, committing proprietary binary samples, inventing field names, or treating one visual observation as confirmed semantics.
+
+### Added tool docs
+
+- Added `tools/imhex_workflow.md` for manual and agent-assisted ImHex workflows.
+- Added `tools/hex_tool_registry.md` to track ImHex, Kaitai Struct, Rizin, 010 Editor, Python probes, and other binary inspection tools.
+
+### Added memory/template/prompt/docs
+
+- Added `memory/binary_inspection_findings.md`.
+- Added `templates/binary_inspection_report.md`.
+- Added `prompts/binary_inspection_prompt.md`.
+- Added `docs/file_formats/imhex/README.md`.
+- Added `docs/file_formats/imhex/pattern_style_guide.md`.
+- Added `docs/evidence/binary_inspection/README.md`.
+
+### Modified existing files additively
+
+- Updated `SKILL.md` with Binary Inspection / ImHex dispatch and v1.1.2 rules.
+- Updated `README.md` to version `1.1.2`, agent count, and changelog summary.
+- Updated `INSTALL.md` with ImHex/binary inspection setup mapping.
+- Updated `memory/task_board.md` with binary inspection/tooling tasks.
+- Updated `tools/tool_registry.md` with v1.1.2 hex-tool candidates.
+- Updated `agents/asset_format_agent.md`, `agents/rfa_vfs_agent.md`, `agents/tool_automation_mcp_agent.md`, and `agents/evidence_librarian.md` with Binary Inspection / ImHex handoff rules.
+- Updated `evals/evals.json` with a regression case for unknown binary inspection behavior.
+- Updated `manifest.json` to version `1.1.2` and list all new files.
+
+### Explicitly preserved
+
+- Clean-room OpenMW/OpenBlack-style project model.
+- Evidence-first and 100%-confirmed-only policy.
+- E0-E6 evidence levels.
+- T0-T5 tool adoption levels.
+- Strict separation of concerns.
+- Repo-backed memory workflow.
+- Anti-token-bloat/context freshness rules.
+- Existing subagent roster and responsibilities.
+- Ghidra MCP and pcrecomp candidate-support handling.
+- Dependency, Repomixr, frontend, GitLab, and circuit-breaker expansions.
+- Legal/no-proprietary-assets policy.
+
+
 ## v1.1.1 - Cursor skill compliance and path unification
 
 ### Fixed

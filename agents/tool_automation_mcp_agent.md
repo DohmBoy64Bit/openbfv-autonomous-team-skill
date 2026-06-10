@@ -79,4 +79,6 @@ Before adopting any tool, answer:
 - Hand off frontend-specific rule/MCP placement to the Frontend / Workspace Integration Agent.
 - Hand off GitLab/GitHub remote and CI setup to the Repository Hosting / GitLab Agent.
 - Treat global installs, downloaded binaries, global MCP config edits, and token-handling as approval-gated actions.
+- Detect ImHex, Kaitai Struct, Rizin, 010 Editor, Python byte-probe support, `xxd`, and `hexdump` when binary inspection tasks are active.
+- Maintain `.ai/tools/hex_tool_registry.md` with the Binary Inspection / ImHex Agent.
 - Smoke-test every adopted tool before moving it beyond `T2`.

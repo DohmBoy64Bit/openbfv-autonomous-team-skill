@@ -119,3 +119,27 @@ Definition of done:
 - classify GitHub/GitLab/other/no remote
 - check glab availability only if GitLab is selected
 - update `.ai/memory/git_remote_state.md`
+
+### TOOL-HEX-001: Configure binary inspection toolchain
+
+Owner: Tool Automation / MCP Integration Agent + Binary Inspection / ImHex Agent  
+Status: Not started  
+Definition of done:
+- ImHex/Kaitai/Rizin/Python/xxd/hexdump availability discovered safely;
+- no global installs performed without approval;
+- `.ai/tools/hex_tool_registry.md` updated;
+- smoke test plan recorded;
+- no proprietary game files opened or committed during setup.
+
+### FORMAT-HEX-001: Create binary inspection workflow for first unknown format
+
+Owner: Binary Inspection / ImHex Agent  
+Status: Not started  
+Definition of done:
+- exact binary question recorded;
+- `.hexpat` pattern drafted under `docs/file_formats/imhex/` if useful;
+- all unknown fields named `unknown_*`;
+- binary inspection report written;
+- independent cross-check planned or performed;
+- owning implementation agent identified for handoff.
+

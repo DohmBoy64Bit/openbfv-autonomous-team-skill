@@ -33,7 +33,8 @@ Tracks confirmed facts, evidence sources, contradictions, stale assumptions, and
 - Public modding documentation.
 - Original game files observed locally.
 - Official/community tool output.
-- Runtime logs from original game.
+- Runtime logs
+- Binary inspection reports from ImHex/Kaitai/Rizin/Python probes, when independently verified and properly bucketed from original game.
 - Debugger traces.
 - Ghidra/IDA/Binary Ninja observations.
 - Independent tests.
