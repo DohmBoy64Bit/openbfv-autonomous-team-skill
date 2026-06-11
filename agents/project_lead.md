@@ -54,3 +54,17 @@ Definition of done:
 Risks:
 Next handoff:
 ```
+
+
+## Track-selection responsibility
+
+When the user asks for static recompilation, binary lifting, pcrecomp, generated C, decomp.me matching, full EXE decompilation, or a native playable-port path, the Project Lead Agent must select or confirm the intended track:
+
+1. Clean-room data-compatible engine.
+2. Full decompilation/source reconstruction research.
+3. Static recompilation/binary-lift playable-port.
+4. Hybrid.
+
+Default BFVietnam recommendation for recompilation requests is Hybrid, with generated/binary-derived work isolated and clean-room implementation protected.
+
+The Project Lead must prevent renderer replacement from becoming the first recompilation milestone unless the user explicitly selected that experiment. Stable D3D9-compatible baseline comes before Vulkan migration.

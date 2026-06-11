@@ -99,16 +99,24 @@ PE inspection and import/export analysis.
 Adoption level:
 T0 candidate.
 
-### TOOL-0009: pcrecomp
+### TOOL-0009: pcrecomp / PCRECOMP
 
 Purpose:
-Potential old-PC-software recompilation/PE-analysis toolbox.
+Potential old-PC-software recompilation, PE-analysis, Ghidra export, function classification, and optional static-recompilation experiment toolbox.
 
 Adoption level:
 T1 researched candidate.
 
+Owner:
+Tool Automation / MCP Integration Agent + Static Recompilation / Binary-Lift Agent.
+
 Decision:
-Support-only until BF Vietnam applicability is confirmed.
+Support-only or optional recompilation-track tool until BF Vietnam applicability is smoke-tested and explicitly selected. Not a clean-room source dependency by default.
+
+Relevant docs:
+- `tools/pcrecomp_candidate_notes.md`
+- `tools/pcrecomp_recompilation_workflow.md`
+- `guardrails/recompilation_track_policy.md`
 
 ## v1.1 added tool candidates
 
@@ -128,3 +136,15 @@ Support-only until BF Vietnam applicability is confirmed.
 | Rizin | Scriptable CLI binary inspection and offset evidence | T0 | Tool Automation + Binary Inspection / ImHex | Useful for repeatable evidence |
 | 010 Editor | Commercial Binary Template workflow | T0 | Binary Inspection / ImHex | Optional; do not assume license |
 | Python byte probes | Repeatable offset/endian/table checks | T1 | Tools/CLI + Binary Inspection / ImHex | Do not embed proprietary samples |
+
+
+## v1.2.0 added recompilation-track tool candidates
+
+| Tool | Purpose | Adoption level | Owner | Notes |
+|---|---|---|---|---|
+| PCRECOMP PE tools | PE/import/delay-import/section/catalog evidence | T1 | Tool Automation + Static Recompilation | Metadata-only smoke test first |
+| PCRECOMP disasm/callgraph | Function discovery and call graph support | T1 | Static Recompilation + Reverse Engineering | Cross-check with Ghidra before confirming |
+| PCRECOMP lift32/runtime32 | Optional isolated generated-code experiment | T0/T1 | Static Recompilation | Do not mix with clean-room source |
+| Ghidra DecompileAll.java | One-file Ghidra pseudocode evidence artifact | T1 | Reverse Engineering + Static Recompilation | Evidence only, not source |
+| Ghidra ExportDecompMeFunctionPack.java | Per-function asm/context/C packet export | T1 | Reverse Engineering + Static Recompilation | Good for bounded function work |
+| Ghidra DumpBounds/FindRefs/DisasmRange | Function bounds, xrefs, and range evidence | T1 | Reverse Engineering | Prefer for bounded questions |

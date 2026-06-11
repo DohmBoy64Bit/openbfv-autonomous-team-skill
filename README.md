@@ -1,7 +1,7 @@
 # OpenBFVietnam Autonomous Team Skill Package
 
-**Version:** 1.1.2  
-**Date:** 2026-06-10
+**Version:** 1.2.0  
+**Date:** 2026-06-11
 
 This package defines a comprehensive AI skill/team system for **OpenBFVietnam**: a clean-room, data-compatible modern engine reimplementation / port strategy for **Battlefield Vietnam**.
 
@@ -21,6 +21,7 @@ The intended project style is similar in spirit to OpenMW/OpenBlack-style engine
 5. Maintain strict separation of concerns across agents and source modules.
 6. Keep context fresh and token usage bounded through repo-backed memory and handoff summaries.
 7. Use ImHex/hex-tool workflows for binary format hypotheses without treating visual observations as confirmed facts.
+8. Support an optional static recompilation / binary-lift / hybrid track without replacing the clean-room default route.
 
 ## Package layout
 
@@ -83,7 +84,7 @@ If your tool supports only one skill file, start with `SKILL.md` and selectively
 
 ## Agents and evidence model
 
-**18 agents** cover planning, evidence, research, formats, binary inspection, tooling, rendering, gameplay, RE, and workspace/GitLab adapters. `SKILL.md` contains the full dispatch table; each role is defined under `agents/`.
+**19 agents** cover planning, evidence, research, formats, binary inspection, tooling, rendering, gameplay, RE, static recompilation/binary-lift, and workspace/GitLab adapters. `SKILL.md` contains the full dispatch table; each role is defined under `agents/`.
 
 **Evidence buckets:** `CONFIRMED`, `HYPOTHESIS`, `TODO / NEEDS VERIFICATION`, `REJECTED / CONTRADICTED`.
 
@@ -102,6 +103,15 @@ Unconfirmed information must use the buckets above. Confirmed information must c
 Regression prompts live in `evals/evals.json`. Use them to compare with-skill vs without-skill behavior after skill changes. Eval workspaces are stored as siblings to this package (e.g. `openbfv-autonomous-team-skill-workspace/`).
 
 ## Changelog summary
+
+### v1.2.0
+
+- Optional Static Recompilation / Binary-Lift Agent and Hybrid Track support
+- Recompilation track guardrails preserving clean-room boundaries
+- PCRECOMP/Ghidra/decomp.me-style evidence workflow
+- DecompileAll and ExportDecompMeFunctionPack outputs classified as evidence artifacts, not clean-room source
+- Stable D3D9-compatible baseline before Vulkan migration by default
+
 
 ### v1.1.2
 

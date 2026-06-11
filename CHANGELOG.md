@@ -1,5 +1,41 @@
 # Changelog
 
+## v1.2.0 - Optional static recompilation / binary-lift hybrid track
+
+This update is additive. It preserves the clean-room OpenMW/OpenBlack-style default route and adds a bounded recompilation support track for users who explicitly want PCRECOMP/Ghidra/decomp.me evidence outputs, static recompilation experiments, or a hybrid playable-port route.
+
+### Added
+
+- Added `agents/static_recompilation_agent.md` for optional static recompilation / binary-lift ownership.
+- Added `guardrails/recompilation_track_policy.md` to keep generated/binary-derived work isolated from clean-room implementation.
+- Added `tools/pcrecomp_recompilation_workflow.md` for PCRECOMP/Ghidra/decomp.me-style evidence and tool workflow.
+- Added `prompts/recompilation_track_prompt.md`.
+- Added `templates/recompilation_track_report.md`.
+- Added `docs/architecture/recompilation_track.md`.
+
+### Modified
+
+- Updated `SKILL.md` with optional recompilation/hybrid route, track-selection rules, and stable-build-before-Vulkan policy.
+- Updated `tools/pcrecomp_candidate_notes.md` to classify PCRECOMP as optional support / recompilation-track candidate, not default architecture.
+- Updated `tools/tool_registry.md` with recompilation-track tools: PCRECOMP PE/disasm/lift, Ghidra DecompileAll, ExportDecompMeFunctionPack, DumpBounds, FindRefs, and DisasmRange.
+- Updated `agents/renderer_agent.md` with stable D3D9-compatible baseline before Vulkan migration.
+- Updated `agents/reverse_engineering_agent.md` with rules for DecompileAll/function-packet evidence artifacts.
+- Updated `agents/tool_automation_mcp_agent.md` with PCRECOMP/Ghidra dependency detection and smoke-test duties.
+- Updated `agents/project_lead.md` with track-selection responsibility.
+- Updated `memory/project_state.md`, `memory/task_board.md`, and `memory/decisions.md` with optional recompilation-track state, tasks, and ADR-0004.
+- Updated `README.md` and `manifest.json` to version `1.2.0`.
+
+### Explicitly preserved
+
+- Clean-room data-compatible engine as default route.
+- No proprietary assets/executables/extracted data committed.
+- Evidence-first and confirmed-only policy.
+- Strict separation of concerns.
+- Ghidra MCP as bounded support tool.
+- Existing RFA/CON/assets/map-viewer milestone order.
+- Binary Inspection / ImHex workflow and guardrails.
+
+
 ## v1.1.2 - Binary inspection and ImHex workflow expansion
 
 This update is strictly additive. No existing agent, guardrail, memory template, tool doc, prompt, or project policy was removed.

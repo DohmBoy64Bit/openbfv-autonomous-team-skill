@@ -5,7 +5,7 @@ description: >-
   Vietnam clean-room engine reimplementation. Use whenever the user works on
   OpenBFVietnam, BF Vietnam, Refractor-era formats, RFA archives, .con/.inc/.tweak
   scripts, object templates, asset loaders, map viewers, parity testing, Ghidra MCP,
-  pcrecomp, Repomixr reference repos, ImHex/binary inspection workflows, or clean-room reverse engineering — even if
+  pcrecomp, static recompilation / binary-lift experiments, DecompileAll/ExportDecompMeFunctionPack evidence outputs, Repomixr reference repos, ImHex/binary inspection workflows, or clean-room reverse engineering — even if
   they do not mention this skill. Enforces E0–E6 evidence levels, agent separation
   of concerns, repo-backed memory, and OpenMW/OpenBlack-style data-compatible ports.
 ---
@@ -67,6 +67,7 @@ Load bundled files on demand — do not read the entire package every task.
 | Renderer / map viewer | `agents/renderer_agent.md` |
 | Gameplay simulation | `agents/gameplay_simulation_agent.md` |
 | Binary RE (bounded) | `agents/reverse_engineering_agent.md` |
+| Static recompilation / binary-lift track | `agents/static_recompilation_agent.md` |
 | Debugger / runtime traces | `agents/debugging_runtime_trace_agent.md` |
 | Networking (late milestone) | `agents/networking_agent.md` |
 | Cursor/VS Code/frontend setup | `agents/frontend_workspace_integration_agent.md` |
@@ -103,6 +104,35 @@ Use an OpenMW/OpenBlack-style approach:
 - implement a new runtime that reads original data;
 - use binary reverse engineering only as supporting evidence;
 - keep original-game compatibility as the target unless the user explicitly asks for a remake/divergence.
+
+
+## Optional recompilation / binary-lift route
+
+The default OpenBFVietnam route remains clean-room and data-compatible. Static recompilation is an optional support/playable-port track, not a replacement for the primary architecture.
+
+When the user asks about `recomp`, `static recomp`, `binary lift`, `pcrecomp`, `decomp.me`, generated C, full EXE decompilation, or renderer replacement based on original executable behavior, select or confirm one of these tracks:
+
+1. **Clean-room data-compatible engine** — default route.
+2. **Full decompilation / source reconstruction research** — bounded function/subsystem understanding only.
+3. **Static recompilation / binary-lift playable-port** — generated/runtime experiment, isolated from clean-room source.
+4. **Hybrid track** — recommended for BFVietnam when the user wants practical playable progress plus a maintainable open engine.
+
+Hybrid track means:
+
+```text
+Original legal executable/data
+  -> PE/Ghidra/PCRECOMP/decomp.me-style evidence artifacts
+  -> optional isolated generated/recompiled runtime
+  -> runtime logs and parity tests
+  -> reviewed clean-room behavior specs
+  -> clean OpenBFVietnam implementation
+```
+
+Do not treat generated code, Ghidra pseudocode, DecompileAll output, or ExportDecompMeFunctionPack output as clean-room source. Treat them as evidence artifacts requiring review and evidence labels.
+
+### Stable build before Vulkan
+
+For BFVietnam recompilation work, target a stable original-renderer-compatible build first. Preserve or wrap the original Direct3D 9 path enough to reach deterministic boot/menu/map-load behavior, then instrument/capture the renderer boundary, then plan Vulkan migration. Do not start with a Vulkan rewrite unless the user explicitly chooses a renderer-rewrite experiment.
 
 ## Absolute non-negotiable rules
 
@@ -255,6 +285,10 @@ Specialists:
 13. Reverse Engineering Agent
 14. Debugging / Runtime Trace Agent
 15. Networking Agent
+16. Frontend / Workspace Integration Agent
+17. Repository Hosting / GitLab Agent
+18. Binary Inspection / ImHex Agent
+19. Static Recompilation / Binary-Lift Agent
 
 ## Strict separation of concerns
 
@@ -462,3 +496,40 @@ Relevant files:
 - `docs/file_formats/imhex/`
 - `docs/evidence/binary_inspection/`
 
+
+
+## v1.2.0 Additive static recompilation / binary-lift rules
+
+This section adds an optional recompilation track without removing or weakening the clean-room default route.
+
+### Static Recompilation / Binary-Lift Agent
+
+Additional specialist:
+
+19. Static Recompilation / Binary-Lift Agent
+
+This agent owns optional static recompilation, binary-lift, generated-code experiments, recompilation runtime/shim planning, PCRECOMP-style tool evaluation, and stable-build-first renderer modernization handoffs.
+
+### Recompilation tool and evidence workflow
+
+Use PCRECOMP-style tools, Ghidra MCP, `DecompileAll.java`, `ExportDecompMeFunctionPack.java`, `DumpBounds.java`, `FindRefs.java`, call graphs, and PE/import analysis as evidence-producing tools.
+
+Rules:
+
+- Tool outputs are evidence artifacts, not clean-room implementation source.
+- Generated/lifted code must remain isolated under explicit recompilation folders.
+- Do not commit original executables, archives, assets, extracted proprietary samples, or copied decompiled source.
+- Use exact target executable hash/version/path in every recompilation report.
+- Start with PE/import/function inventory before generated-code work.
+- Keep clean-room source and binary-derived/generated code boundaries explicit.
+- For renderer modernization, target stable D3D9-compatible baseline first, then plan Vulkan migration.
+
+Relevant files:
+
+- `agents/static_recompilation_agent.md`
+- `guardrails/recompilation_track_policy.md`
+- `tools/pcrecomp_recompilation_workflow.md`
+- `tools/pcrecomp_candidate_notes.md`
+- `prompts/recompilation_track_prompt.md`
+- `templates/recompilation_track_report.md`
+- `docs/architecture/recompilation_track.md`

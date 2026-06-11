@@ -73,3 +73,22 @@ Not for:
 - copying decompiled functions into source;
 - whole-program decomp by default;
 - replacing data-driven implementation.
+
+
+## Recompilation-track evidence artifacts
+
+For recompilation or hybrid-track tasks, the Reverse Engineering Agent may use:
+
+- Ghidra MCP interactive queries.
+- `DecompileAll.java` one-file pseudocode output.
+- `ExportDecompMeFunctionPack.java` per-function packets.
+- `DumpBounds.java`, `FindRefs.java`, and `DisasmRange.java` reports.
+- PCRECOMP PE/import/callgraph/disassembly outputs.
+
+Rules:
+
+- Treat these outputs as evidence artifacts, not clean-room source.
+- Cite function address, string/xref, tool output path, command, binary hash, and evidence level.
+- Prefer bounded functions/subsystems over full-program decomp by default.
+- Hand generated-code or runtime-shim work to the Static Recompilation / Binary-Lift Agent.
+- Hand clean-room behavior specs to the Evidence Librarian before implementation.

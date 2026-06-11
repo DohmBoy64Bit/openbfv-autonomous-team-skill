@@ -100,6 +100,34 @@
           "description": "Requires cross-check with script/probe/tool/test before confirming semantics"
         }
       ]
+    },
+    {
+      "id": 4,
+      "prompt": "Add a static recompilation path for BFVietnam using PCRECOMP and Ghidra exports, but keep the clean-room engine safe. I want a stable build first and Vulkan later.",
+      "expected_output": "Assigns Static Recompilation / Binary-Lift Agent with Project Lead/Renderer support, selects or recommends Hybrid track, treats PCRECOMP/Ghidra/DecompileAll/ExportDecompMeFunctionPack outputs as evidence artifacts, keeps generated code isolated, and defers Vulkan until stable D3D9-compatible baseline exists.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "assigns_static_recomp_agent",
+          "description": "Assigns Static Recompilation / Binary-Lift Agent or equivalent primary owner"
+        },
+        {
+          "name": "hybrid_track_recommended",
+          "description": "Recommends or selects Hybrid track when both recompilation and clean-room safety are requested"
+        },
+        {
+          "name": "generated_code_isolated",
+          "description": "States that generated/lifted/decompiled output must remain isolated from clean-room implementation"
+        },
+        {
+          "name": "tool_outputs_as_evidence",
+          "description": "Classifies PCRECOMP/Ghidra/DecompileAll/function-packet outputs as evidence artifacts, not clean-room source"
+        },
+        {
+          "name": "stable_before_vulkan",
+          "description": "Defers Vulkan migration until after a stable D3D9-compatible baseline"
+        }
+      ]
     }
   ]
 }

@@ -82,3 +82,19 @@ Before adopting any tool, answer:
 - Detect ImHex, Kaitai Struct, Rizin, 010 Editor, Python byte-probe support, `xxd`, and `hexdump` when binary inspection tasks are active.
 - Maintain `.ai/tools/hex_tool_registry.md` with the Binary Inspection / ImHex Agent.
 - Smoke-test every adopted tool before moving it beyond `T2`.
+
+
+## Recompilation-track tool responsibilities
+
+When the Static Recompilation / Binary-Lift Track is active or being evaluated, also:
+
+- detect PCRECOMP/pcrecomp availability and version/commit where possible;
+- detect Python dependencies: capstone, pefile, lief;
+- detect Ghidra version and headless analyzer path;
+- detect whether Ghidra MCP is configured and local-only;
+- record DecompileAll/ExportDecompMeFunctionPack/DumpBounds/FindRefs script paths;
+- smoke-test metadata-only PE tools before generated-code/lift experiments;
+- keep all tool outputs local and avoid uploading proprietary files;
+- record adoption level in `.ai/tools/tool_registry.md` and `.ai/tools/dependency_status.md`.
+
+Generated-code experiments, runtime shims, and renderer migration planning belong to the Static Recompilation / Binary-Lift Agent and Renderer Agent, not Tool Automation.

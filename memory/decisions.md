@@ -42,3 +42,20 @@ Reverse-engineering projects are easily derailed by hallucinated assumptions.
 Consequences:
 - Hypotheses remain separate.
 - Source/docs must cite evidence.
+
+
+## ADR-0004: Add optional static recompilation / hybrid track
+
+Date: 2026-06-11  
+Status: Accepted as optional track  
+Decision:
+Add a Static Recompilation / Binary-Lift Track and Hybrid Track support without replacing the clean-room data-compatible route.
+
+Reason:
+The user wants the skill to support PCRECOMP/Ghidra/decomp.me evidence outputs, generated-code experiments, and a practical stable-build-first path that can later migrate renderer work to Vulkan.
+
+Consequences:
+- Static recompilation has its own agent, guardrail, workflow doc, prompt, and report template.
+- Generated/lifted code remains isolated.
+- DecompileAll and ExportDecompMeFunctionPack outputs are evidence artifacts, not clean-room source.
+- Stable D3D9-compatible build comes before Vulkan migration by default.

@@ -143,3 +143,48 @@ Definition of done:
 - independent cross-check planned or performed;
 - owning implementation agent identified for handoff.
 
+
+
+## v1.2 optional recompilation-track tasks
+
+### RECOMP-001: Establish BFVietnam recompilation evidence baseline
+
+Owner: Static Recompilation / Binary-Lift Agent + Tool Automation / MCP Integration Agent  
+Status: Not started  
+Definition of done:
+- target executable path and hash recorded;
+- PE/import/delay-import/section reports generated locally;
+- tool commands and output paths recorded;
+- no proprietary executable or extracted asset committed;
+- evidence levels assigned.
+
+### RECOMP-002: Generate Ghidra function evidence artifacts
+
+Owner: Reverse Engineering Agent + Static Recompilation / Binary-Lift Agent  
+Status: Not started  
+Definition of done:
+- Ghidra project created or opened;
+- `DecompileAll.java` or `ExportDecompMeFunctionPack.java` output generated for selected bounded functions first;
+- `DumpBounds.java` or function inventory produced if useful;
+- outputs classified as evidence artifacts;
+- key startup/map/script/render functions recorded with addresses and confidence.
+
+### RECOMP-003: Stable D3D9-compatible baseline plan
+
+Owner: Static Recompilation / Binary-Lift Agent + Renderer Agent + Debugging / Runtime Trace Agent  
+Status: Not started  
+Definition of done:
+- import/middleware shim list created;
+- original D3D9 path preservation/wrapping strategy documented;
+- boot/menu/map-load smoke-test definition written;
+- Vulkan migration explicitly deferred until stable baseline evidence exists.
+
+### RECOMP-004: Vulkan migration plan after stable baseline
+
+Owner: Renderer Agent  
+Status: Blocked until RECOMP-003 passes  
+Definition of done:
+- D3D9 renderer boundary evidence exists;
+- capture/logging strategy exists;
+- Vulkan abstraction contract proposed;
+- parity risks documented.

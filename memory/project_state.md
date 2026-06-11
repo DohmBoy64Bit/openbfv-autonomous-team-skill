@@ -32,3 +32,11 @@ RFA VFS -> CON/TWEAK parser -> object templates -> asset loaders -> level loader
 ## Next recommended task
 
 Create initial repo skeleton and start RFA/VFS archive listing research/implementation.
+
+
+## Optional recompilation track status
+
+- Optional static recompilation / binary-lift track is available as a support/playable-port path.
+- The primary project architecture remains clean-room and data-compatible unless the user explicitly selects recompilation or hybrid mode.
+- Hybrid mode may use PCRECOMP/Ghidra/decomp.me-style outputs as evidence artifacts while keeping generated/binary-derived code isolated.
+- Recompilation renderer order is stable D3D9-compatible baseline first, Vulkan migration later.
