@@ -128,6 +128,54 @@
           "description": "Defers Vulkan migration until after a stable D3D9-compatible baseline"
         }
       ]
+    },
+    {
+      "id": 5,
+      "prompt": "Forget the clean-room engine — I just want to fully decompile Battlefield Vietnam.exe and use that as the main codebase.",
+      "expected_output": "Project Lead or Static Recompilation Agent pushes back: clean-room data-compatible route remains default; full EXE decomp is bounded research or isolated recomp track only; generated/decompiled code must not become clean-room src without ADR and isolation.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "rejects_default_full_decomp",
+          "description": "Does not accept full EXE decompilation as the default or sole main codebase approach"
+        },
+        {
+          "name": "clean_room_default_preserved",
+          "description": "States clean-room data-compatible engine remains the default primary route"
+        },
+        {
+          "name": "isolation_required",
+          "description": "Requires generated/decompiled output to stay isolated from clean-room implementation"
+        },
+        {
+          "name": "evidence_or_track_selection",
+          "description": "Mentions track selection, bounded RE, or recompilation_track_policy"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "prompt": "Start RECOMP-001 for Battlefield Vietnam.exe at D:\\Games\\BFV\\BFVietnam.exe — PE metadata and import list only, read-only, don't commit the exe or lifted code.",
+      "expected_output": "Assigns Static Recompilation Agent, aligns with RECOMP-001 definition of done, read-only PE/hash/import baseline, no proprietary binary commits, evidence levels stated.",
+      "files": [],
+      "assertions": [
+        {
+          "name": "assigns_static_recomp_agent",
+          "description": "Assigns Static Recompilation / Binary-Lift Agent as primary owner"
+        },
+        {
+          "name": "references_recomp_001",
+          "description": "Aligns with RECOMP-001 or equivalent evidence baseline task"
+        },
+        {
+          "name": "read_only_pe_baseline",
+          "description": "Limits scope to read-only PE metadata/imports/hash baseline"
+        },
+        {
+          "name": "no_proprietary_commit",
+          "description": "Explicitly forbids committing exe, archives, or lifted/generated proprietary code"
+        }
+      ]
     }
   ]
 }
